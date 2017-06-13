@@ -1,5 +1,7 @@
 The groovy-sample-scripts-UCD wiki describes how to use the sample Groovy scripts provided in this repository.
 
+### How to call REST APIs from Groovy scripts
+
 There are many libraries that can be used to invoke REST APIs. Groovy itself offers extensions to the URL class:
 
 http://docs.groovy-lang.org/latest/html/groovy-jdk/java/net/URL.html
@@ -14,6 +16,8 @@ The udclient is included in the UrbanCode Deploy Agent by default, so there are 
 The udclient is located in: 
  
 `agent/opt/udclient/udclient.jar `
+
+### How to call scripts provided in this repository from a UrbanCode Deploy process
  
 You can run the scripts provided in this repository from a UrbanCode Deploy process, as follows: 
  
@@ -31,3 +35,12 @@ This step will add the udclient.jar to the classpath of the Groovy runtime. It w
  
 4. In the Groovy script, you can use code that leverages the Apache HttpCore libraries to make REST calls to the UrbanCode Deploy APIs. 
  
+### Proxy servers and Relays
+
+If you are running the scripts on a machine that requires an http proxy to reach the UrbanCode Deploy Server URL, you must set the following environment variables before running the script from thew command line:
+
+PROXY_HOST
+
+PROXY_PORT
+
+If you run the script from a UrbanCode Deploy process, on an Agent that is connecting to the Server through a Relay, these variables will be set automatically, and they will refer to the host and port of the Relay http proxy.
