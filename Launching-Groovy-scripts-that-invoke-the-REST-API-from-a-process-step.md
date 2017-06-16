@@ -24,7 +24,8 @@ You can run the scripts provided in this repository from a UrbanCode Deploy proc
 1. Create a component or generic process in UrbanCode Deploy.
  
 2. Add a step of type: "Create File" with a name like: myGroovyScript.groovy. 
-The contents will be taken from one of the code examples in this repository. 
+The contents will be taken from one of the code examples in this repository. Note that using this step ensures that the UrbanCode Deploy variables contained in the script will be resolved by the UrbanCode Deploy server before running the script. If you omit this step and reference the script directly from the filesystem, then the script will fail with a error like: `groovy.lang.MissingPropertyException: No such property: server for class: myGroovyScript`
+
 
 3. Create a "Shell" step and enter this command (all on one line): 
  
