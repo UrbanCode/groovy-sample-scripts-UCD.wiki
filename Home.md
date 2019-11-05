@@ -1,1 +1,2 @@
-Welcome to the groovy-sample-scripts-UCD wiki!
+To execute the scripts in this repository, follow these instructions:
+
